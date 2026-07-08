@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Blackline Business Solutions — Direction B (Light Hybrid)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;800;900&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --paper: #FAF9F6;
+    --white: #FFFFFF;
+    --ink: #17181A;          /* dark anchor for enquiry/footer */
+    --text: #1C1C1E;
+    --charcoal: #404041;
+    --muted: #77777B;
+    --amber: #CE8A2C;
+    --amber-hot: #E29A2E;
+    --hairline: #E5E1D8;
+    --hairline-strong: #D3CDC0;
+    --sp: clamp(80px, 10vw, 150px);
+    --gutter: clamp(20px, 5vw, 72px);
+    --disp: 'Montserrat', sans-serif;
+    --body: 'Inter', sans-serif;
+    --mono: 'JetBrains Mono', monospace;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--body); background: var(--paper); color: var(--text); line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  ::selection { background: var(--amber); color: #fff; }
+  a { color: inherit; text-decoration: none; }
+  :focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; }
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 0 var(--gutter); }
+
+  .tag { font-family: var(--mono); font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--amber); display: inline-flex; align-items: center; gap: 10px; }
+  .tag .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--amber); box-shadow: 0 0 0 4px rgba(206,138,44,.14); animation: blink 2.2s ease-in-out infinite; }
+  @keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
+
+  /* NAV */
+  header { position: fixed; inset: 0 0 auto 0; z-index: 60; background: rgba(250,249,246,.72); backdrop-filter: blur(9px); border-bottom: 1px solid transparent; transition: .3s; }
+  header.stuck { background: rgba(250,249,246,.92); border-bottom-color: var(--hairline); }
+  .nav { display: flex; align-items: center; justify-content: space-between; height: 78px; }
+  .brand { display: flex; align-items: center; gap: 12px; font-family: var(--disp); font-weight: 800; letter-spacing: .02em; font-size: 16px; text-transform: uppercase; color: var(--text); }
+  .brand svg { width: 24px; height: 28px; }
+  .navlinks { display: flex; align-items: center; gap: 32px; font-family: var(--mono); font-size: 13px; letter-spacing: .03em; }
+  .navlinks a { color: var(--charcoal); transition: color .2s; }
+  .navlinks a:hover { color: var(--amber); }
+  .btn { font-family: var(--disp); font-weight: 600; font-size: 13px; letter-spacing: .04em; text-transform: uppercase; padding: 12px 22px; background: var(--ink); color: var(--paper); border: 1px solid var(--ink); cursor: pointer; transition: .2s; display: inline-flex; gap: 9px; align-items: center; }
+  .btn:hover { background: var(--amber); border-color: var(--amber); color: #fff; }
+  .btn .arw { transition: transform .2s; }
+  .btn:hover .arw { transform: translateX(4px); }
+  .menu-toggle { display: none; }
+
+  /* HERO */
+  .hero { position: relative; padding: 150px 0 var(--sp); overflow: hidden; }
+  .hero::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(var(--hairline-strong) 1px, transparent 1px), linear-gradient(90deg, var(--hairline-strong) 1px, transparent 1px); background-size: 62px 62px; opacity: .5; mask-image: radial-gradient(120% 95% at 75% 15%, #000 12%, transparent 72%); }
+  .hero::after { content: ""; position: absolute; top: -18%; right: -8%; width: 55vw; height: 55vw; max-width: 640px; max-height: 640px; background: radial-gradient(circle, rgba(206,138,44,.12), transparent 62%); pointer-events: none; }
+  .hero .wrap { position: relative; z-index: 2; }
+  .hero-grid { display: grid; grid-template-columns: 1.08fr .92fr; gap: 56px; align-items: center; }
+  .hero h1 { font-family: var(--disp); font-weight: 900; font-size: clamp(46px, 6.6vw, 104px); line-height: .9; letter-spacing: -0.025em; text-transform: uppercase; margin: 26px 0 0; color: var(--text); }
+  .hero h1 span { color: var(--amber); }
+  .signal { position: relative; height: 2px; background: var(--hairline-strong); margin: 28px 0 30px; max-width: 520px; overflow: hidden; }
+  .signal::after { content: ""; position: absolute; top: 0; left: -30%; width: 30%; height: 100%; background: linear-gradient(90deg, transparent, var(--amber), transparent); box-shadow: 0 0 12px rgba(206,138,44,.7); animation: scan 3.4s linear infinite; }
+  @keyframes scan { to { left: 130%; } }
+  .hero .lede { max-width: 480px; font-size: 17px; color: var(--charcoal); }
+  .hero-cta { display: flex; gap: 14px; margin-top: 34px; flex-wrap: wrap; }
+  .btn.line { background: transparent; color: var(--text); border-color: var(--hairline-strong); }
+  .btn.line:hover { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+
+  /* constellation (from Direction A) */
+  .constellation { position: relative; aspect-ratio: 1 / 1; }
+  .constellation svg { width: 100%; height: 100%; overflow: visible; }
+  .cline { stroke: var(--hairline-strong); stroke-width: 1; }
+  .cline.hot { stroke: var(--amber); stroke-width: 1.5; stroke-dasharray: 400; stroke-dashoffset: 400; animation: draw 2.4s ease forwards .3s; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  .cnode { fill: var(--paper); stroke: var(--charcoal); stroke-width: 1.5; }
+  .cnode.hot { fill: var(--amber); stroke: var(--amber); animation: nodepulse 3.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  @keyframes nodepulse { 0%,100% { opacity: .5; } 50% { opacity: 1; } }
+  .constellation .cap { font-family: var(--mono); font-size: 10px; fill: var(--muted); letter-spacing: .08em; }
+
+  /* telemetry */
+  .telemetry { display: flex; margin-top: 60px; border: 1px solid var(--hairline-strong); background: var(--white); }
+  .telemetry div { flex: 1; padding: 18px 22px; border-right: 1px solid var(--hairline); }
+  .telemetry div:last-child { border-right: none; }
+  .telemetry .k { font-family: var(--mono); font-size: 10px; letter-spacing: .13em; text-transform: uppercase; color: var(--muted); }
+  .telemetry .v { font-family: var(--disp); font-weight: 800; font-size: 19px; margin-top: 6px; color: var(--text); }
+  .telemetry .v em { font-style: normal; color: var(--amber); }
+
+  /* SECTION */
+  .band { padding: var(--sp) 0; position: relative; }
+  .band.alt { background: var(--white); border-top: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline); }
+  .sec-head { max-width: 720px; margin-bottom: 58px; }
+  .sec-head h2 { font-family: var(--disp); font-weight: 800; font-size: clamp(30px, 4.4vw, 56px); text-transform: uppercase; line-height: 1; letter-spacing: -0.02em; margin: 18px 0 18px; color: var(--text); }
+  .sec-head p { color: var(--charcoal); font-size: 16px; }
+
+  /* DIVISION PANELS */
+  .panels { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .panel { position: relative; background: var(--white); border: 1px solid var(--hairline-strong); padding: 40px 36px 36px; overflow: hidden; transition: border-color .3s, transform .3s, box-shadow .3s; }
+  .panel::before { content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 3px; background: var(--amber); transform: scaleX(0); transform-origin: left; transition: transform .4s; }
+  .panel:hover { border-color: var(--amber); transform: translateY(-4px); box-shadow: 0 18px 40px -24px rgba(64,64,65,.4); }
+  .panel:hover::before { transform: scaleX(1); }
+  .panel .id { font-family: var(--mono); font-size: 12px; color: var(--amber); letter-spacing: .12em; }
+  .panel h3 { font-family: var(--disp); font-weight: 800; text-transform: uppercase; font-size: 28px; margin: 16px 0 4px; color: var(--text); }
+  .panel .sub { font-family: var(--mono); font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
+  .panel p { margin: 22px 0 26px; color: var(--charcoal); font-size: 15px; }
+  .plist { list-style: none; display: grid; gap: 12px; }
+  .plist li { display: flex; align-items: center; gap: 12px; font-family: var(--mono); font-size: 13px; color: var(--charcoal); }
+  .plist li::before { content: "▸"; color: var(--amber); }
+  .pmore { margin-top: 28px; display: inline-flex; gap: 9px; font-family: var(--disp); font-weight: 600; text-transform: uppercase; font-size: 13px; letter-spacing: .05em; color: var(--amber); }
+
+  /* VALUES */
+  .vrow { display: grid; grid-template-columns: repeat(4,1fr); gap: 1px; background: var(--hairline); border: 1px solid var(--hairline); }
+  .vcard { background: var(--paper); padding: 32px 26px; min-height: 210px; display: flex; flex-direction: column; transition: background .2s; }
+  .band.alt .vcard { background: var(--white); }
+  .vcard:hover { background: var(--white); }
+  .band.alt .vcard:hover { background: var(--paper); }
+  .vcard .vk { font-family: var(--mono); font-size: 12px; color: var(--amber); }
+  .vcard h4 { font-family: var(--disp); font-weight: 700; text-transform: uppercase; font-size: 16px; margin: 40px 0 10px; color: var(--text); }
+  .vcard p { color: var(--muted); font-size: 13.5px; }
+
+  /* ENQUIRY (dark anchor) */
+  .enquiry { padding: var(--sp) 0; position: relative; overflow: hidden; background: var(--ink); color: var(--paper); }
+  .enquiry::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px); background-size: 62px 62px; mask-image: radial-gradient(120% 90% at 20% 10%, #000 10%, transparent 70%); }
+  .enquiry::after { content: ""; position: absolute; bottom: -30%; left: 50%; transform: translateX(-50%); width: 90vw; height: 40vw; max-width: 900px; background: radial-gradient(ellipse, rgba(206,138,44,.16), transparent 62%); }
+  .enquiry .wrap { position: relative; z-index: 2; display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+  .enquiry .tag { color: var(--amber-hot); }
+  .enquiry .tag .dot { background: var(--amber-hot); box-shadow: 0 0 10px var(--amber-hot); }
+  .enquiry h2 { font-family: var(--disp); font-weight: 900; text-transform: uppercase; font-size: clamp(32px, 4.6vw, 60px); line-height: .95; letter-spacing: -0.02em; margin-top: 20px; }
+  .enquiry h2 span { color: var(--amber-hot); }
+  .enquiry .subp { color: #B9B7B2; margin-top: 22px; max-width: 400px; }
+  .segchips { display: flex; gap: 12px; margin-top: 28px; }
+  .chip { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; padding: 10px 16px; border: 1px solid #3a3b40; color: #C9C7C2; cursor: pointer; }
+  .chip.on { border-color: var(--amber-hot); color: var(--amber-hot); }
+  .form { background: rgba(255,255,255,.03); border: 1px solid #313236; padding: 32px; }
+  .form label { font-family: var(--mono); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: #86878C; display: block; margin-bottom: 8px; }
+  .form .row { margin-bottom: 20px; }
+  .form input, .form select { width: 100%; background: transparent; border: none; border-bottom: 1px solid #40424a; color: var(--paper); padding: 10px 0; font-family: var(--body); font-size: 15px; }
+  .form input:focus, .form select:focus { outline: none; border-bottom-color: var(--amber-hot); }
+  .form select option { color: #000; }
+  .form .btn { width: 100%; justify-content: center; margin-top: 6px; background: var(--amber); border-color: var(--amber); color: #1a1200; }
+  .form .btn:hover { background: var(--amber-hot); border-color: var(--amber-hot); color: #1a1200; }
+
+  footer { background: var(--ink); color: #9A999E; padding: 40px 0; border-top: 1px solid #2a2b2f; }
+  .foot { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; font-family: var(--mono); font-size: 12px; letter-spacing: .04em; }
+  .foot a:hover { color: var(--amber-hot); }
+
+  .reveal { opacity: 0; transform: translateY(20px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+
+  @media (max-width: 900px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .constellation { max-width: 360px; margin: 0 auto; order: -1; }
+    .panels, .vrow, .enquiry .wrap { grid-template-columns: 1fr; }
+    .vrow { grid-template-columns: 1fr 1fr; }
+    .telemetry { flex-wrap: wrap; }
+    .telemetry div { flex: 1 1 50%; border-bottom: 1px solid var(--hairline); }
+    .navlinks { display: none; }
+    .menu-toggle { display: inline-flex; }
+  }
+  @media (max-width: 520px) { .vrow { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+    .reveal { opacity: 1; transform: none; }
+    .signal::after { display: none; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+<header id="hdr">
+  <div class="wrap nav">
+    <a class="brand" href="#">
+      <svg viewBox="0 0 40 46" fill="none" aria-hidden="true">
+        <path d="M8 4 L32 15 L8 15 L32 31 L8 31 L32 42 L8 42 Z" stroke="#17181A" stroke-width="2" stroke-linejoin="round"/>
+        <circle cx="32" cy="15" r="3.2" fill="#CE8A2C"/><circle cx="8" cy="31" r="3.2" fill="#CE8A2C"/>
+      </svg>
+      Blackline
+    </a>
+    <nav class="navlinks">
+      <a href="#divisions">Divisions</a>
+      <a href="#why">Standard</a>
+      <a href="#about">About</a>
+      <a class="btn" href="#enquiry">Enquire <span class="arw">→</span></a>
+    </nav>
+    <button class="btn menu-toggle" aria-label="Menu">Menu</button>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <span class="tag reveal"><span class="dot"></span>Operations across the GCC · Technology &amp; Supplies</span>
+          <h1 class="reveal">Hold the<br><span>line.</span></h1>
+          <div class="signal reveal" aria-hidden="true"></div>
+          <p class="lede reveal">Blackline runs two divisions to a single operating standard — defending enterprise systems and supplying the frontline that builds and powers the region.</p>
+          <div class="hero-cta reveal">
+            <a class="btn" href="#enquiry">Open an enquiry <span class="arw">→</span></a>
+            <a class="btn line" href="#divisions">View divisions</a>
+          </div>
+        </div>
+        <div class="constellation reveal" aria-hidden="true">
+          <svg viewBox="0 0 400 400">
+            <line class="cline" x1="90" y1="60" x2="300" y2="120"/>
+            <line class="cline" x1="300" y1="120" x2="120" y2="200"/>
+            <line class="cline" x1="120" y1="200" x2="320" y2="250"/>
+            <line class="cline" x1="320" y1="250" x2="110" y2="330"/>
+            <line class="cline hot" x1="90" y1="60" x2="120" y2="200"/>
+            <line class="cline hot" x1="120" y1="200" x2="110" y2="330"/>
+            <line class="cline hot" x1="300" y1="120" x2="320" y2="250"/>
+            <line class="cline" x1="90" y1="60" x2="110" y2="330"/>
+            <circle class="cnode hot" cx="90" cy="60" r="7"/>
+            <circle class="cnode" cx="300" cy="120" r="6"/>
+            <circle class="cnode hot" cx="120" cy="200" r="8" style="animation-delay:.6s"/>
+            <circle class="cnode" cx="320" cy="250" r="6"/>
+            <circle class="cnode hot" cx="110" cy="330" r="7" style="animation-delay:1.1s"/>
+            <text class="cap" x="102" y="52">TECHNOLOGY</text>
+            <text class="cap" x="132" y="196">CYBERSECURITY</text>
+            <text class="cap" x="122" y="348">SUPPLIES</text>
+          </svg>
+        </div>
+      </div>
+      <div class="telemetry reveal">
+        <div><div class="k">Divisions</div><div class="v">Tech <em>·</em> Supply</div></div>
+        <div><div class="k">Coverage</div><div class="v">GCC <em>region</em></div></div>
+        <div><div class="k">Engagement</div><div class="v">Buyer <em>+</em> Vendor</div></div>
+        <div><div class="k">Standard</div><div class="v">One <em>process</em></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DIVISIONS -->
+  <section class="band alt" id="divisions">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="tag"><span class="dot"></span>Two divisions</span>
+        <h2>Built for both sides of the wire.</h2>
+        <p>Digital and physical run on the same discipline here — one team, one accountable process, whether you're securing a network or sourcing a site.</p>
+      </div>
+      <div class="panels">
+        <div class="panel reveal">
+          <span class="id">DIV_01</span>
+          <h3>Technology</h3>
+          <span class="sub">Enterprise IT &amp; Cybersecurity</span>
+          <p>Threat defence, monitoring, and the infrastructure businesses can't afford to have go dark.</p>
+          <ul class="plist">
+            <li>Cybersecurity &amp; risk assessment</li>
+            <li>Managed IT &amp; infrastructure</li>
+            <li>Network &amp; cloud enablement</li>
+            <li>Security audits &amp; compliance</li>
+          </ul>
+          <a class="pmore" href="#enquiry">Enquire · Technology →</a>
+        </div>
+        <div class="panel reveal">
+          <span class="id">DIV_02</span>
+          <h3>Supplies</h3>
+          <span class="sub">Construction &amp; Industrial</span>
+          <p>The materials, equipment and consumables that keep projects and plants on schedule.</p>
+          <ul class="plist">
+            <li>Construction materials &amp; site supply</li>
+            <li>Industrial equipment &amp; MRO</li>
+            <li>Consumables &amp; safety gear</li>
+            <li>Vendor sourcing &amp; logistics</li>
+          </ul>
+          <a class="pmore" href="#enquiry">Enquire · Supplies →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY -->
+  <section class="band" id="why">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="tag"><span class="dot"></span>The standard</span>
+        <h2>Diversified. Never diluted.</h2>
+        <p>Every division answers to the same four commitments. That is what makes range a strength instead of a risk.</p>
+      </div>
+      <div class="vrow reveal">
+        <div class="vcard"><span class="vk">01</span><h4>Diversified capability</h4><p>Technology and supply under one roof — fewer vendors, tighter control.</p></div>
+        <div class="vcard"><span class="vk">02</span><h4>Reliability &amp; compliance</h4><p>Documented process and regional compliance in every engagement.</p></div>
+        <div class="vcard"><span class="vk">03</span><h4>Quality assurance</h4><p>Vetted sourcing, verified delivery — checked before it reaches you.</p></div>
+        <div class="vcard"><span class="vk">04</span><h4>Regional reach</h4><p>Networks and presence across the GCC market.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ENQUIRY -->
+  <section class="enquiry" id="enquiry">
+    <div class="wrap">
+      <div>
+        <span class="tag reveal"><span class="dot"></span>Buyers &amp; vendors</span>
+        <h2 class="reveal">Open a<br><span>channel.</span></h2>
+        <p class="subp reveal">Buying a service or offering one — send it through and we'll route it to the right division within one working day.</p>
+        <div class="segchips reveal">
+          <span class="chip on">I'm buying</span>
+          <span class="chip">I'm a supplier</span>
+        </div>
+      </div>
+      <form class="form reveal" onsubmit="return false">
+        <div class="row"><label>Full name</label><input type="text" placeholder="Your name" /></div>
+        <div class="row"><label>Work email</label><input type="email" placeholder="you@company.com" /></div>
+        <div class="row"><label>Division</label><select><option>Technology — IT &amp; Cybersecurity</option><option>Supplies — Construction &amp; Industrial</option></select></div>
+        <button class="btn">Transmit enquiry →</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer id="about">
+  <div class="wrap foot">
+    <span>© 2026 Blackline Business Solutions — GCC</span>
+    <span>info@blacklineme.com</span>
+    <span><a href="#">Privacy</a> · <a href="#">Terms</a></span>
+  </div>
+</footer>
+
+<script>
+  const hdr = document.getElementById('hdr');
+  addEventListener('scroll', () => hdr.classList.toggle('stuck', scrollY > 20));
+  const io = new IntersectionObserver((es) => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+  document.querySelectorAll('.reveal').forEach((el, i) => { el.style.transitionDelay = (i % 5 * 70) + 'ms'; io.observe(el); });
+  document.querySelectorAll('.chip').forEach(c => c.addEventListener('click', () => { document.querySelectorAll('.chip').forEach(x => x.classList.remove('on')); c.classList.add('on'); }));
+</script>
+</body>
+</html>
