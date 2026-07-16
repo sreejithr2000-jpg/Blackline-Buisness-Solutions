@@ -1,13 +1,8 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
-  eslint: { ignoreDuringBuilds: true },
-  images: {
-    // Placeholder photos are served from Unsplash. Swap for local /public assets before launch.
-    remotePatterns: [
-      { protocol: "https", hostname: "images.unsplash.com" }
-    ]
-  }
+  eslint: { ignoreDuringBuilds: true }
+  // Images are now served locally from /public/assets — no remote image hosts.
 };
 
 export default nextConfig;

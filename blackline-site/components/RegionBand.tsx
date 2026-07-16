@@ -3,7 +3,7 @@ export default function RegionBand() {
     <section className="gccband" aria-label="Serving the Middle East region">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
-        src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=2000&q=70"
+        src="/assets/region-skyline.jpg"
         alt="Middle East city skyline"
         loading="lazy"
       />

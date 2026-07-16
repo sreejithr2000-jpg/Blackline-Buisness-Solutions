@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/next";
+import { metropolis, montserrat } from "./fonts";
 import "./globals.css";
 
 const siteUrl = "https://blacklineme.com";
@@ -53,7 +54,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${metropolis.variable} ${montserrat.variable}`}>
       <body>
         {children}
         <Analytics />
